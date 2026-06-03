@@ -22,6 +22,13 @@
 # Cookbook -> Dependencies (or pip) before serving GPU models.
 services:
   odysseus:
+    # Build the `gpu` Dockerfile stage, which adds a real CUDA toolkit
+    # (nvcc + headers + cudart/cublas) on top of the CPU image so Cookbook's
+    # first-launch llama.cpp build compiles with -DGGML_CUDA=ON. Without this
+    # the slim image has no nvcc and llama.cpp silently builds CPU-only.
+    build:
+      context: .
+      target: gpu
     environment:
       - NVIDIA_VISIBLE_DEVICES=all
       - NVIDIA_DRIVER_CAPABILITIES=compute,utility

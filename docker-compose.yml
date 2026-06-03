@@ -1,6 +1,10 @@
 services:
   odysseus:
-    build: .
+    build:
+      context: .
+      # CPU image by default. The docker/gpu.nvidia.yml overlay switches this
+      # to the `gpu` target, which bakes in a CUDA toolkit for GPU llama.cpp.
+      target: base
     ports:
       - "${APP_BIND:-127.0.0.1}:${APP_PORT:-7000}:7000"
     volumes:
